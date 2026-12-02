@@ -45,7 +45,11 @@
  
 :root{color-scheme:dark;--y:#FFD900}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html,body{height:100%;overflow:hidden;background:#0E1033}
+html,body{height:100%;overflow:hidden;background:#0E1033;overscroll-behavior:none}
+ 
+html{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+img,canvas,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
+button img,.dl img{pointer-events:none}
 body{color:#fff;font:500 16px/1.6 'M PLUS Rounded 1c',sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -93,6 +97,7 @@ h1{margin:0}
 <script>
 {
 const $=id=>document.getElementById(id);
+for(const ev of ['contextmenu','dragstart','selectstart'])document.addEventListener(ev,e=>e.preventDefault());
 const stars=$('stars'),globe=$('globe'),fx=$('fx'),wordsEl=$('words'),main=$('main');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  
@@ -120,10 +125,10 @@ const AVC=['#FFD900','#F4C148','#8EC5F0','#9BD38A','#F5A9C0','#C2AEEB'];
 const PICK=(()=>{let a=1234567;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const out=[];while(out.length<200){const c=AVC.map((_,i)=>i);for(let i=c.length-1;i>0;i--){const j=rnd()*(i+1)|0;[c[i],c[j]]=[c[j],c[i]]}
     for(const ci of c)out.push([ci,rnd()*AV.length|0])}return out})();
-const TILT=18;
+let tilt=18;   
 let W=0,H=0,dpr=1,C={x:0,y:0,R:0},spin=-145*Math.PI/180,words=[],bells=[],dots=[];
 const vec=(la,lo)=>{la*=Math.PI/180;lo*=Math.PI/180;return[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]};
-const view=e=>{const s=Math.sin(spin),c=Math.cos(spin),x=e[0]*c+e[2]*s,y=e[1],z=-e[0]*s+e[2]*c,T=TILT*Math.PI/180;return[x,y*Math.cos(T)-z*Math.sin(T),y*Math.sin(T)+z*Math.cos(T)]};
+const view=e=>{const s=Math.sin(spin),c=Math.cos(spin),x=e[0]*c+e[2]*s,y=e[1],z=-e[0]*s+e[2]*c,T=tilt*Math.PI/180;return[x,y*Math.cos(T)-z*Math.sin(T),y*Math.sin(T)+z*Math.cos(T)]};
 const scr=(v,h=0)=>({x:C.x+v[0]*C.R*(1+h),y:C.y-v[1]*C.R*(1+h),z:v[2]});
 const layout=()=>{
   W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
@@ -164,7 +169,7 @@ fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then
   drawGlobe()}).catch(e=>console.error(e));
 const drawGlobe=()=>{
   const R=C.R;gx.clearRect(0,0,W,H);
-  proj.scale(R).translate([C.x,C.y]).rotate([spin*180/Math.PI,-TILT]);
+  proj.scale(R).translate([C.x,C.y]).rotate([spin*180/Math.PI,-tilt]);
   
   
   const og=gx.createRadialGradient(C.x-R*.35,C.y-R*.45,R*.1,C.x,C.y,R);
@@ -204,7 +209,8 @@ const g=fx.getContext('2d'),sg=stars.getContext('2d');let last=0,acc=0,starAt=-1
 const slerp=(a,b,t)=>{const d=Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])),o=Math.acos(d);if(o<1e-4)return a;const s=Math.sin(o),k1=Math.sin((1-t)*o)/s,k2=Math.sin(t*o)/s;return[a[0]*k1+b[0]*k2,a[1]*k1+b[1]*k2,a[2]*k1+b[2]*k2]};
 const frame=ts=>{
   const dt=Math.min(ts-last,50)/1000;last=ts;
-  spin+=dt*.04;
+  
+  if(!drag.on){vS+=(.04-vS)*Math.min(1,dt*1.2);vT*=Math.max(0,1-dt*2.2);spin+=vS*dt;tilt+=vT*dt*180/Math.PI}
   if(ts-globeAt>33){globeAt=ts;drawGlobe()}
   if(ts-starAt>120){starAt=ts;sg.clearRect(0,0,W,H);sg.fillStyle='#fff';
     for(const d of dots){sg.globalAlpha=d.a*(.65+.35*Math.sin(ts/1000*d.s+d.x));sg.beginPath();sg.arc(d.x,d.y,d.r,0,7);sg.fill()}}
@@ -237,6 +243,21 @@ const frame=ts=>{
     for(let k=0;k<8;k++){const c=(toV?v:near)[Math.random()*(toV?v:near).length|0];const d=a.e[0]*c.e[0]+a.e[1]*c.e[1]+a.e[2]*c.e[2];if(c!==a&&d<.93){b=c;break}}if(b)toss(a,b)}}
   requestAnimationFrame(frame);
 };
+ 
+const drag={on:0,moved:0,x:0,y:0,t:0};let vS=.04,vT=0;
+const inGlobe=(x,y)=>Math.hypot(x-C.x,y-C.y)<C.R*1.02;
+addEventListener('pointerdown',e=>{if(!inGlobe(e.clientX,e.clientY)||e.target.closest('.dl'))return;
+  Object.assign(drag,{on:1,moved:0,x:e.clientX,y:e.clientY,t:performance.now()});vS=0;vT=0},{passive:true});
+addEventListener('pointermove',e=>{
+  if(!drag.on){document.body.style.cursor=inGlobe(e.clientX,e.clientY)&&!e.target.closest('a,.main')?'grab':'';return}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,now=performance.now();
+  if(!drag.moved&&Math.hypot(dx,dy)>6)drag.moved=1;if(!drag.moved)return;
+  const k=Math.max(1,now-drag.t)/1000,a=dx/C.R,b=dy/C.R;spin+=a;tilt+=b*180/Math.PI;vS=a/k;vT=b/k;
+  Object.assign(drag,{x:e.clientX,y:e.clientY,t:now});globeAt=-1e9;document.body.style.cursor='grabbing'},{passive:true});
+const endDrag=()=>{if(!drag.on)return;drag.on=0;document.body.style.cursor='';if(performance.now()-drag.t>90){vS=0;vT=0}};
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+
+addEventListener('click',e=>{if(drag.moved){e.stopPropagation();e.preventDefault();drag.moved=0}},true);
 layout();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{bells=[];layout()},120)});
 if(!reduce)requestAnimationFrame(ts=>{last=ts;frame(ts)});
 else{for(const w of words){const v=view(w.e),p=scr(v);w.el.style.opacity=v[2]>.1?1:0;w.el.style.transform=`translate(${p.x}px,${p.y}px)`}
