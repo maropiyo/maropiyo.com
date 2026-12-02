@@ -46,7 +46,6 @@
 </script>
 
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
  
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -78,21 +77,6 @@ body{
   0%{opacity:0;transform:translateY(24px)}
   100%{opacity:1;transform:translateY(0)}
 }
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-10px)}
-}
-@keyframes squish{
-  0%,100%{transform:scaleX(1) scaleY(1)}
-  30%{transform:scaleX(1.15) scaleY(.85)}
-  50%{transform:scaleX(.9) scaleY(1.1)}
-  70%{transform:scaleX(1.05) scaleY(.95)}
-}
-@keyframes starBurst{
-  0%{opacity:1;transform:translate(0,0) scale(0)}
-  20%{opacity:1;transform:translate(calc(var(--bx)*.3),calc(var(--by)*.3)) scale(1.3)}
-  100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(0)}
-}
 
  
 .page-header{
@@ -101,14 +85,6 @@ body{
   text-align:center;
   position:relative;
   animation:fadeInUp .6s ease-out both;
-}
-.page-mascot{
-  width:80px;height:80px;
-  object-fit:contain;
-  filter:drop-shadow(0 6px 16px rgba(200,150,50,.18));
-  animation:float 3s ease-in-out infinite;
-  cursor:pointer;
-  margin-bottom:14px;
 }
 .page-title{
   font-size:clamp(1.2rem,4vw,1.6rem);
@@ -396,14 +372,12 @@ body{
  
 @media(min-width:961px){
   .page-header{padding:48px 48px 32px}
-  .page-mascot{width:96px;height:96px}
   .content-card{padding:52px 56px}
 }
 
  
 @media(max-width:640px){
   .page-header{padding:24px 16px 18px}
-  .page-mascot{width:64px;height:64px}
   .content-card{
     padding:28px 20px;
     border-radius:18px;
@@ -418,7 +392,6 @@ body{
 
 
 <header class="page-header">
-  <img src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="リマインコ" class="page-mascot" id="page-mascot">
   <h1 class="page-title">よくある質問</h1>
   <span class="page-title-accent" aria-hidden="true"></span>
 </header>
@@ -426,164 +399,58 @@ body{
 
 <main class="page-content">
   <div class="content-card">
-    <h2 id="きほん">きほん</h2>
-<h3 id="q-リマインコってどんなアプリ">Q: リマインコってどんなアプリ？</h3>
-<p>インコにことばを教えて、みんなでリマインドし合える習慣化TODOアプリだよ！時間で届くリマインダーじゃなくて、人の手でリマインドが届くから、つながりを感じながら続けられるよ！</p>
-<h3 id="q-覚えられることばが少ないです">Q: 覚えられることばが少ないです！</h3>
-<p>レベルが上がると覚えられることばが増えるよ！たくさん使ってレベルアップしよう！</p>
-<h3 id="q-10文字しか覚えられないのですが">Q: 10文字しか覚えられないのですが…</h3>
-<p>ことばは10文字までだよ！パッと思い出せるように、短くシンプルに教えてね！</p>
-<h3 id="q-なんで覚えたことばをわすれるのですか">Q: なんで覚えたことばをわすれるのですか？</h3>
-<p>インコも人間と同じように時間がたつとわすれちゃうよ。レベルが上がるとわすれにくくなるよ！</p>
-<h3 id="q-わすれたことばは見れないのですか">Q: わすれたことばは見れないのですか？</h3>
-<p>「おぼえていることば」の右に表示切り替えボタンがあるから、「わすれちゃったことば」を見れるよ！</p>
-<h2 id="レベル経験値">レベル・経験値</h2>
-<h3 id="q-最大レベルはいくつですか">Q: 最大レベルはいくつですか？</h3>
-<p>最大レベルは999だよ！</p>
-<h3 id="q-経験値は何をしたらもらえますか">Q: 経験値は何をしたらもらえますか？</h3>
-<p>こんなことをすると経験値がもらえるよ！ベース獲得経験値はインコアップグレード数と同じだよ！</p>
-<table>
-  <thead>
-      <tr>
-          <th>アクション</th>
-          <th>獲得経験値</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>ことばを教える</td>
-          <td>1 × ベース獲得経験値</td>
-      </tr>
-      <tr>
-          <td>ことばを教える＆リマインネットに投稿</td>
-          <td>2 × ベース獲得経験値</td>
-      </tr>
-      <tr>
-          <td>タスクを完了する</td>
-          <td>1 × ベース獲得経験値</td>
-      </tr>
-      <tr>
-          <td>おもいだした！</td>
-          <td>1 × ベース獲得経験値</td>
-      </tr>
-      <tr>
-          <td>リマインドをおくる</td>
-          <td>1 × ベース獲得経験値</td>
-      </tr>
-      <tr>
-          <td>グループタスク完了</td>
-          <td>個人継続日数 × ベース獲得経験値</td>
-      </tr>
-      <tr>
-          <td>グループ全員完了ボーナス</td>
-          <td>メンバー数 × グループ継続日数 × ベース獲得経験値</td>
-      </tr>
-  </tbody>
-</table>
-<blockquote>
-<p>ヒント: グループ完了ボーナスの経験値効率がやばい！</p></blockquote>
-<h3 id="q-レベルアップに必要な経験値は">Q: レベルアップに必要な経験値は？</h3>
-<p>次のレベルに必要な経験値は、現在のレベルと同じだよ！（Lv1→2は1、Lv2→3は2…）</p>
-<table>
-  <thead>
-      <tr>
-          <th>レベル</th>
-          <th>必要経験値</th>
-          <th>必要総経験値</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>2</td>
-          <td>1</td>
-          <td>1</td>
-      </tr>
-      <tr>
-          <td>3</td>
-          <td>2</td>
-          <td>3</td>
-      </tr>
-      <tr>
-          <td>5</td>
-          <td>4</td>
-          <td>10</td>
-      </tr>
-      <tr>
-          <td>10</td>
-          <td>9</td>
-          <td>45</td>
-      </tr>
-      <tr>
-          <td>20</td>
-          <td>19</td>
-          <td>190</td>
-      </tr>
-      <tr>
-          <td>50</td>
-          <td>49</td>
-          <td>1,225</td>
-      </tr>
-      <tr>
-          <td>100</td>
-          <td>99</td>
-          <td>4,950</td>
-      </tr>
-      <tr>
-          <td>200</td>
-          <td>199</td>
-          <td>19,900</td>
-      </tr>
-      <tr>
-          <td>300</td>
-          <td>299</td>
-          <td>44,850</td>
-      </tr>
-      <tr>
-          <td>500</td>
-          <td>499</td>
-          <td>124,750</td>
-      </tr>
-      <tr>
-          <td>999</td>
-          <td>998</td>
-          <td>498,501</td>
-      </tr>
-  </tbody>
-</table>
-<h3 id="q-インコアップグレードってなに">Q: インコアップグレードってなに？</h3>
-<p>アップグレードするとベース獲得経験値と参加できるグループの最大数が増えるよ！最大20段階まであるよ！レベル50ごとに無料でアップグレードできるよ。150円の課金ならレベル条件なしでいつでもアップグレードできるよ！</p>
-<h2 id="リマイングループ">リマイングループ</h2>
-<h3 id="q-リマイングループってなに">Q: リマイングループってなに？</h3>
-<p>友達や家族、知らない人と最大5人でグループを作って、毎日の習慣を一緒にがんばれる機能だよ！みんなで完了を報告して、連続記録を伸ばそう！</p>
-<h3 id="q-グループに参加するにはどうすればいいですか">Q: グループに参加するにはどうすればいいですか？</h3>
-<p>募集中のグループから参加するか、招待コードをもらって入力してね！</p>
-<h3 id="q-グループ名を変更したいです">Q: グループ名を変更したいです</h3>
-<p>グループ名はあとから変更できないよ。メンバーが混乱したり、継続記録の内容が変わってしまうのを防ぐためだよ！新しい目標で始めたいときは、新しくグループを作ってね！</p>
-<h3 id="q-グループを抜けたいです">Q: グループを抜けたいです</h3>
-<p>グループ詳細画面の右上のボタンから退出できるよ！オーナーの場合は、誰かにオーナーを渡してから抜けることができるよ！</p>
-<h3 id="q-グループからキックされました">Q: グループからキックされました</h3>
-<p>グループのオーナーは、おやすみ中のメンバーをキックすることができるよ！他のグループにはいつでも参加できるよ！</p>
-<h3 id="q-グループのオーナーをとられました">Q: グループのオーナーをとられました</h3>
-<p>オーナーがおやすみ中の場合、他のメンバーがオーナーを奪うことができるよ！</p>
-<h2 id="リマインネット">リマインネット</h2>
-<h3 id="q-リマインネットってなに">Q: リマインネットってなに？</h3>
-<p>みんなのインコが覚えていることばが大集合！他のインコにリマインドを送ったり、気になることばを自分のインコにも教えたりできるよ！</p>
-<h3 id="q-リマインネットに投稿したリマインダーが消えました">Q: リマインネットに投稿したリマインダーが消えました</h3>
-<p>インコがことばをわすれると、リマインネットの投稿も一緒に消える仕組みだよ。もう一度教えれば再投稿できるよ！</p>
-<h3 id="q-リマインネットに投稿したリマインダーを削除したいです">Q: リマインネットに投稿したリマインダーを削除したいです</h3>
-<p>リマインネットの「じぶんのとうこう」から削除できるよ！</p>
-<h3 id="q-不適切な投稿を見つけました">Q: 不適切な投稿を見つけました</h3>
-<p>投稿の右上にある通報ボタンから報告してね！運営が確認して対処するよ！</p>
+    <h2 id="アカウント">アカウント</h2>
+<h3 id="q-機種変更したときデータはどうなりますか">Q: 機種変更したとき、データはどうなりますか？</h3>
+<p>前の端末で、設定の右上のアイコンから「アカウント」の画面を開き、AppleまたはGoogleと連携してください。新しい端末でも、「アカウント」の画面から同じAppleまたはGoogleで連携すると、前のアカウントに戻れます。（AndroidではGoogleのみご利用いただけます）</p>
+<p>前のアカウントに戻ると、以下が引き継がれます。</p>
+<ul>
+<li>リマインダー</li>
+<li>参加しているリマイングループとリマインチャレンジ</li>
+<li>リマインネットに公開していることば</li>
+<li>ニックネームとアイコン</li>
+<li>アプリアイコンの特典のための数（完了した回数、リマインネットやチャレンジでリマインドした回数、リマインチャレンジを続けた日数）</li>
+<li>リマインコ＋</li>
+</ul>
+<p>アプリの設定は端末の中にのみ保存しているため、引き継がれません。</p>
+<h3 id="q-アカウントを削除したいです">Q: アカウントを削除したいです</h3>
+<p>設定の右上のアイコンから「アカウント」の画面を開き、「アカウントを削除」から削除できます。リマイングループとリマインチャレンジへの参加、リマインネットの投稿、連携などがすべて削除され、元に戻すことはできませんのでご注意ください。</p>
+<p>アプリをすでに削除している場合は、下記の問い合わせ先までご連絡ください。</p>
+<h2 id="リマインチャレンジ">リマインチャレンジ</h2>
+<h3 id="q-何日休むとチャレンジから外れますか">Q: 何日休むとチャレンジから外れますか？</h3>
+<p>1日休んでも、続けた日数は途切れません。次の日にやれば、そのまま続きます。続けて2日休むと、その日の終わり（0時）に自動でチャレンジから外れます。休んでいるあいだは、チャレンジの画面に終了までの残り時間が出ます。</p>
+<p>外れたあとも、招待してもらえば、また参加できます。</p>
+<h3 id="q-特典のアプリアイコンはどうすれば選べますか">Q: 特典のアプリアイコンはどうすれば選べますか？</h3>
+<p>設定の「アプリアイコン」で、数に応じて選べるようになります。鍵のついたアイコンを押すと、条件と今の数を見られます。</p>
+<ul>
+<li>完了した回数（リマインダーやチャレンジ）: 100回・500回・1000回</li>
+<li>リマインネットやチャレンジでリマインドした回数: 100回・300回・1000回・3000回</li>
+<li>リマインチャレンジをこれまでにいちばん長く続けた日数: 7日・30日・100日・365日</li>
+</ul>
+<p>完了した回数は、バージョン3.0から数えます（リマインチャレンジの完了は、それより前の分も数えます）。</p>
+<p>チャレンジを抜けたり外れたりしても、いちばん長く続けた日数は残ります。</p>
+<h2 id="リマインコ">リマインコ＋</h2>
+<h3 id="q-解約したいです">Q: 解約したいです</h3>
+<p>App StoreまたはGoogle Playの定期購入の設定から解約できます。アプリの「リマインコ＋」の画面にある「定期購入の設定」からも開けます。アカウントを削除しても解約にはなりませんので、先に解約してください。</p>
+<h3 id="q-購入したのに反映されません">Q: 購入したのに反映されません</h3>
+<p>「リマインコ＋」の画面の下にある「購入を復元」を押してください。それでも反映されない場合は、下記の問い合わせ先までご連絡ください。</p>
+<h3 id="q-返金してほしいです">Q: 返金してほしいです</h3>
+<p>お支払いはAppleまたはGoogleが処理しているため、App StoreまたはGoogle Playのお問い合わせからお申し込みください。</p>
 <h2 id="通知">通知</h2>
 <h3 id="q-通知が届きません">Q: 通知が届きません</h3>
-<p>端末の設定からリマインコの通知が有効になっているか確認してね！設定画面の「通知設定」からも確認できるよ！</p>
+<p>以下をご確認ください。</p>
+<ul>
+<li>端末の設定で、リマインコの通知がオンになっているか</li>
+<li>集中モードやおやすみモードになっていないか</li>
+<li>Androidの場合、電池の最適化（省電力）の対象になっていないか</li>
+</ul>
 <h2 id="その他">その他</h2>
-<h3 id="q-ニックネームやアイコンを自分で設定できますか">Q: ニックネームやアイコンを自分で設定できますか？</h3>
-<p>ニックネームとアイコンはランダムで自動生成されるよ！設定画面の名前の横にあるボタンを押すと変わるよ！</p>
-<h3 id="q-質問があります">Q: 質問があります！</h3>
-<p>アプリ内の「問い合わせ」やメール、Xなどで送ってね！Xだと反応がしやすいよ！</p>
-<h3 id="q-バグを見つけました">Q: バグを見つけました！</h3>
-<p>アプリ内の「問い合わせ」やメール、Xなどで教えてね！Xだと反応がしやすいよ！</p>
+<h3 id="q-不適切な投稿を見つけました">Q: 不適切な投稿を見つけました</h3>
+<p>リマインネットの投稿を押して開く画面の「通報」から報告してください。運営者が確認し、対処します。</p>
+<h3 id="q-質問やバグの報告をしたいです">Q: 質問やバグの報告をしたいです</h3>
+<p>アプリの設定にある「問い合わせ」、メール、またはXからご連絡ください。</p>
+<p>メールアドレス：reminderparrot[at]gmail.com ([at]を@に変換)</p>
+<p>X: <a class="link" href="https://x.com/ReminderParrot"  target="_blank" rel="noopener"
+    >https://x.com/ReminderParrot</a></p>
 
   </div>
 </main>
@@ -596,6 +463,7 @@ body{
     <a href="https://maropiyo.com/reminder-parrot/faq/" class="is-current">FAQ</a>
     <a href="https://maropiyo.com/reminder-parrot/privacy-policy/">プライバシーポリシー</a>
     <a href="https://maropiyo.com/reminder-parrot/terms/">利用規約</a>
+    <a href="https://maropiyo.com/reminder-parrot/tokushoho/">特定商取引法に基づく表記</a>
     <a href="https://maropiyo.com/reminder-parrot/releases/">アップデート履歴</a>
   </div>
 </nav>
@@ -641,34 +509,6 @@ body{
   });
 })();
 
-
-(function(){
-  var m=document.getElementById('page-mascot');
-  var colors=['#FFD54F','#FF9800','#FFA726','#FFCC02','#FFE082'];
-  m.addEventListener('click',function(e){
-    m.style.animation='none';
-    m.offsetHeight;
-    m.style.animation='squish .5s ease-in-out';
-    setTimeout(function(){m.style.animation='float 3s ease-in-out infinite'},500);
-    for(var i=0;i<8;i++){
-      var s=document.createElement('i');
-      s.className='fa-solid fa-star';
-      var size=6+Math.random()*12;
-      var col=colors[Math.floor(Math.random()*colors.length)];
-      var angle=Math.PI*2*(i/8)+Math.random()*.4;
-      var dist=50+Math.random()*40;
-      var bx=Math.cos(angle)*dist;
-      var by=Math.sin(angle)*dist;
-      s.style.cssText='position:fixed;pointer-events:none;z-index:9999;font-size:'+size+'px;color:'+col+';--bx:'+bx+'px;--by:'+by+'px;';
-      s.style.left=e.clientX+'px';
-      s.style.top=e.clientY+'px';
-      s.style.animation='starBurst .6s ease-out forwards';
-      s.style.animationDelay=(i*.03)+'s';
-      document.body.appendChild(s);
-      setTimeout(function(){s.remove()},800);
-    }
-  });
-})();
 </script>
 </body>
 </html>

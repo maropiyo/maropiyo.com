@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>リマインコ - みんなで続けるリマインダーアプリ</title>
-<meta name="description" content="みんなでやるから楽しい、楽しいから習慣になる。">
+<title>リマインコ - みんなで思い出すリマインダーアプリ</title>
+<meta name="description" content="時間が来たらリマインコがおしえて、わすれていたらみんながリマインド。みんなで思い出すリマインダーアプリ。">
 <link rel="canonical" href="https://maropiyo.com/reminder-parrot/">
 <meta name="apple-itunes-app" content="app-id=6748996182">
-<meta property="og:title" content="リマインコ - みんなで続けるリマインダーアプリ">
-<meta property="og:description" content="みんなでやるから楽しい、楽しいから習慣になる。">
+<meta property="og:title" content="リマインコ - みんなで思い出すリマインダーアプリ">
+<meta property="og:description" content="時間が来たらリマインコがおしえて、わすれていたらみんながリマインド。みんなで思い出すリマインダーアプリ。">
 <meta property="og:image" content="https://maropiyo.com/reminder-parrot/image/ogp.png">
 <meta property="og:url" content="https://maropiyo.com/reminder-parrot/">
 <meta property="og:type" content="website">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@maropiyooo">
-<meta name="twitter:title" content="リマインコ - みんなで続けるリマインダーアプリ">
-<meta name="twitter:description" content="みんなでやるから楽しい、楽しいから習慣になる。">
+<meta name="twitter:title" content="リマインコ - みんなで思い出すリマインダーアプリ">
+<meta name="twitter:description" content="時間が来たらリマインコがおしえて、わすれていたらみんながリマインド。みんなで思い出すリマインダーアプリ。">
 <meta name="twitter:image" content="https://maropiyo.com/reminder-parrot/image/ogp.png">
 <link rel="icon" href="https://maropiyo.com/reminder-parrot/image/app-icon.png" type="image/png">
 <script type="application/ld+json">
@@ -25,11 +25,10 @@
   "@context":"https://schema.org",
   "@type":"MobileApplication",
   "name":"リマインコ",
-  "description":"みんなでやるから楽しい、楽しいから習慣になる。",
+  "description":"時間が来たらリマインコがおしえて、わすれていたらみんながリマインド。みんなで思い出すリマインダーアプリ。",
   "operatingSystem":"iOS, iPadOS, Android",
   "applicationCategory":"LifestyleApplication",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},
-  "aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"14"},
   "image":"https://maropiyo.com/reminder-parrot/image/ogp.png",
   "url":"https://maropiyo.com/reminder-parrot/",
   "installUrl":[
@@ -513,7 +512,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   border-radius:26px;
   overflow:hidden;
   box-shadow:10px 10px 30px rgba(0,0,0,.12), -6px -6px 16px rgba(255,255,255,.7);
-  animation:phoneFloat 4s ease-in-out infinite;
   position:relative;
 }
 .story-phone img{width:100%;display:block}
@@ -664,352 +662,72 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
 .hl-card.peeking{transform:translateY(-6px)}
 
  
-.recruiting-section{
-  background:var(--cream);
-  padding:60px 24px;
+.hero-catch{
+  font-size:clamp(1.9rem,7vw,3.4rem);
+  font-weight:900;
+  color:var(--brown);
+  line-height:1.35;
+  letter-spacing:.04em;
+  margin-bottom:10px;
+  animation:fadeInUp .8s ease-out .2s both;
+}
+.hero .hero-catch + h1{font-size:clamp(1.1rem,3.5vw,1.5rem);margin-bottom:10px}
+.worry{
+  background:var(--white);
+  padding:80px 24px;
   text-align:center;
+  position:relative;
 }
-.recruiting-inner{
-  max-width:560px;
-  margin:0 auto;
-}
-.recruiting-section h2{
-  font-size:clamp(1.2rem,4vw,1.6rem);
+.worry-inner{max-width:640px;margin:0 auto}
+.worry h2{
+  font-size:clamp(1.25rem,4.5vw,1.9rem);
   font-weight:900;
   color:var(--brown);
-  margin-bottom:6px;
+  line-height:1.6;
+  margin-bottom:32px;
 }
-.recruiting-section h2 em{font-style:normal;color:var(--accent)}
-.recruiting-sub{
-  font-size:.78rem;
-  color:var(--brown-light);
-  font-weight:500;
-  margin-bottom:24px;
-}
-.recruiting-list{
-  display:flex;
-  flex-direction:column;
+.worry h2 em{font-style:normal;color:var(--accent)}
+.worry-bubbles{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
   gap:12px;
+  margin-bottom:28px;
 }
-.group-card{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  background:#fff;
-  border-radius:40px;
-  padding:14px 22px;
-  box-shadow:8px 8px 20px rgba(0,0,0,.12), -4px -4px 12px rgba(255,255,255,.8);
-  text-align:left;
-}
-.group-card-body{
-  flex:1;
-  min-width:0;
-}
-.group-card-task{
-  font-size:.88rem;
-  font-weight:700;
-  color:var(--brown);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.group-card-meta{
-  font-size:.7rem;
-  color:var(--brown-light);
-  font-weight:500;
-  margin-top:2px;
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.group-card-streak{
-  color:var(--accent);
-  font-weight:700;
-}
-.group-card-members{
-  display:flex;
-  flex-shrink:0;
-}
-.group-member-icon{
-  width:32px;height:32px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:3px 3px 8px rgba(0,0,0,.07), -2px -2px 6px rgba(255,255,255,.8);
-  overflow:hidden;
-  margin-left:-8px;
-}
-.group-member-icon:first-child{margin-left:0}
-.group-member-icon img{
-  width:70%;height:70%;
-  object-fit:contain;
-}
-.group-empty-slot{
-  width:32px;height:32px;
-  border-radius:50%;
-  border:none;
-  background:#F0EBE5;
-  box-shadow:inset 3px 3px 6px rgba(0,0,0,.08), inset -3px -3px 6px rgba(255,255,255,.9);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-left:-8px;
-}
-.group-empty-slot::after{
-  content:'+';
-  font-size:.7rem;
-  color:#BCAAA4;
-  font-weight:700;
-}
-.recruiting-empty{
-  font-size:.82rem;
-  color:var(--brown-light);
-  font-weight:500;
-  padding:24px 0;
-}
-.recruiting-more{
-  background:#F0EBE5;
-  border:none;
-  border-radius:40px;
-  padding:10px 28px;
-  font-size:.8rem;
-  font-weight:700;
-  color:var(--brown);
-  cursor:pointer;
-  margin-top:4px;
-  font-family:inherit;
-  box-shadow:4px 4px 10px rgba(0,0,0,.1), -3px -3px 8px rgba(255,255,255,.7);
-  transition:box-shadow .3s;
-}
-.recruiting-more:hover{
-  box-shadow:inset 3px 3px 6px rgba(0,0,0,.08), inset -3px -3px 6px rgba(255,255,255,.9);
-}
-.recruiting-loading{
-  font-size:.82rem;
-  color:var(--brown-light);
-  font-weight:500;
-  padding:24px 0;
-}
-
- 
-.ranking-section{
+.worry-bubble{
+  position:relative;
   background:var(--cream);
-  padding:60px 24px;
-  text-align:center;
-}
-.ranking-inner{
-  max-width:560px;
-  margin:0 auto;
-}
-.ranking-section h2{
-  font-size:clamp(1.2rem,4vw,1.6rem);
-  font-weight:900;
-  color:var(--brown);
-  margin-bottom:8px;
-}
-.ranking-section h2 em{font-style:normal;color:var(--accent)}
-.ranking-sub{
-  font-size:.78rem;
-  color:var(--brown-light);
-  font-weight:500;
-  margin-bottom:24px;
-}
-.ranking-tabs{
-  display:inline-flex;
-  justify-content:center;
-  gap:0;
-  margin-bottom:24px;
-  background:#F0EBE5;
-  border-radius:50px;
-  padding:4px;
-  box-shadow:inset 3px 3px 6px rgba(0,0,0,.08), inset -3px -3px 6px rgba(255,255,255,.9);
-  position:relative;
-}
-.ranking-tabs-slider{
-  position:absolute;
-  top:4px;bottom:4px;
-  left:4px;
-  border-radius:50px;
-  background:#fff;
-  box-shadow:3px 3px 8px rgba(0,0,0,.08), -2px -2px 6px rgba(255,255,255,.8);
-  transition:transform .3s ease-out, width .3s ease-out;
-  z-index:0;
-}
-.ranking-tab{
-  background:none;
-  border:none;
-  border-radius:50px;
-  padding:8px 22px;
-  font-size:.78rem;
-  font-weight:700;
-  color:var(--brown-light);
-  cursor:pointer;
-  font-family:inherit;
-  transition:color .25s;
-  display:flex;
-  align-items:center;
-  gap:5px;
-  position:relative;
-  z-index:1;
-}
-.ranking-tab:hover{color:var(--brown)}
-.ranking-tab.is-active{color:var(--brown)}
-@keyframes rankFadeIn{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.ranking-list.is-switching{opacity:0;transform:translateY(-8px);transition:opacity .15s,transform .15s}
-.ranking-list .rank-card{animation:rankFadeIn .3s ease both}
-.ranking-list .rank-card:nth-child(2){animation-delay:.06s}
-.ranking-list .rank-card:nth-child(3){animation-delay:.12s}
-.ranking-list .rank-card:nth-child(4){animation-delay:.18s}
-.ranking-list .rank-card:nth-child(5){animation-delay:.24s}
-
- 
-.rank-podium{
-  display:flex;
-  justify-content:center;
-  align-items:flex-end;
-  gap:12px;
-  margin-bottom:16px;
-}
-.rank-podium-item{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:6px;
-}
-.rank-podium-item--1{order:2}
-.rank-podium-item--2{order:1}
-.rank-podium-item--3{order:3}
-.rank-podium-medal{
-  font-size:1.2rem;
-}
-.rank-podium-item--1 .rank-podium-medal{font-size:1.5rem}
-.rank-podium-icon{
-  width:48px;height:48px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  box-shadow:0 4px 16px rgba(120,80,20,.1);
-  position:relative;
-}
-.rank-podium-item--1 .rank-podium-icon{
-  width:64px;height:64px;
-  box-shadow:0 6px 24px rgba(255,213,79,.35);
-}
-.rank-podium-icon img{
-  width:70%;height:70%;
-  object-fit:contain;
-}
-.rank-podium-name{
-  font-size:.68rem;
-  font-weight:700;
-  color:var(--brown);
-  word-break:break-word;
-}
-.rank-podium-item--1 .rank-podium-name{font-size:.74rem}
-.rank-podium-value{
-  font-size:.7rem;
-  font-weight:700;
-  color:var(--accent);
-}
-.rank-podium-item--1 .rank-podium-value{font-size:.78rem}
-.rank-podium-bar{
-  width:56px;
-  border-radius:10px 10px 0 0;
-  display:flex;
-  align-items:flex-start;
-  justify-content:center;
-  padding-top:6px;
-}
-.rank-podium-item--1 .rank-podium-bar{
-  height:60px;
-  background:linear-gradient(180deg,#FFD54F,#FFE082);
-  width:64px;
-}
-.rank-podium-item--2 .rank-podium-bar{
-  height:42px;
-  background:linear-gradient(180deg,#E0E0E0,#F5F5F5);
-}
-.rank-podium-item--3 .rank-podium-bar{
-  height:30px;
-  background:linear-gradient(180deg,#EFCBA4,#F5DFC5);
-}
-
- 
-.ranking-list{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.rank-card{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  background:#fff;
-  border-radius:40px;
-  padding:14px 22px;
-  text-align:left;
-  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
-  box-shadow:8px 8px 20px rgba(0,0,0,.12), -4px -4px 12px rgba(255,255,255,.8);
-}
-.rank-card:hover{transform:translateY(-3px);box-shadow:10px 10px 28px rgba(0,0,0,.16), -4px -4px 12px rgba(255,255,255,.9)}
-.rank-card--1{}
-.rank-num{
-  font-size:.72rem;
-  font-weight:900;
-  color:var(--brown-light);
-  min-width:28px;
-  height:28px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  background:#F5F0EA;
-  flex-shrink:0;
-  box-shadow:inset 2px 2px 4px rgba(0,0,0,.06), inset -2px -2px 4px rgba(255,255,255,.7);
-}
-.rank-card--1 .rank-num{background:#FFE082;color:#8D6E00;box-shadow:inset 2px 2px 4px rgba(0,0,0,.08), inset -2px -2px 4px rgba(255,255,255,.6)}
-.rank-card--2 .rank-num{background:#E0E0E0;color:#616161;box-shadow:inset 2px 2px 4px rgba(0,0,0,.08), inset -2px -2px 4px rgba(255,255,255,.6)}
-.rank-card--3 .rank-num{background:#EFCBA4;color:#6D4C41;box-shadow:inset 2px 2px 4px rgba(0,0,0,.08), inset -2px -2px 4px rgba(255,255,255,.6)}
-.rank-icon{
-  width:32px;height:32px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  flex-shrink:0;
-  box-shadow:3px 3px 8px rgba(0,0,0,.07), -2px -2px 6px rgba(255,255,255,.8);
-}
-.rank-card--1 .rank-icon{}
-.rank-icon img{
-  width:70%;height:70%;
-  object-fit:contain;
-}
-.rank-name{
-  flex:1;
-  min-width:0;
-  font-size:.84rem;
-  font-weight:700;
-  color:var(--brown);
-}
-.rank-card--1 .rank-name{}
-.rank-value{
-  font-size:.76rem;
+  border-radius:20px;
+  padding:18px 8px;
+  font-size:clamp(.72rem,2.4vw,.9rem);
   font-weight:800;
-  flex-shrink:0;
-  padding:5px 14px;
-  border-radius:50px;
-  color:var(--accent);
-  background:#F5F0EA;
-  box-shadow:inset 2px 2px 4px rgba(0,0,0,.05), inset -2px -2px 4px rgba(255,255,255,.7);
+  color:var(--brown-light);
+  line-height:1.6;
 }
-.rank-card--1 .rank-value{}
+.worry-bubble::after{
+  content:"";
+  position:absolute;
+  bottom:-8px;left:50%;
+  width:16px;height:16px;
+  background:var(--cream);
+  transform:translateX(-50%) rotate(45deg);
+  border-radius:3px;
+}
+.worry-mascot{width:96px;margin:12px auto 8px;display:block}
+.worry-answer{
+  font-size:clamp(.9rem,3vw,1.15rem);
+  font-weight:800;
+  color:var(--brown);
+  line-height:1.9;
+}
+.worry-answer em{
+  font-style:normal;
+  color:var(--accent);
+  background:linear-gradient(transparent 60%,rgba(255,213,79,.45) 60%);
+}
+@media(min-width:961px){
+  .worry{padding:110px 48px}
+  .worry-mascot{width:120px}
+}
 
  
 .cta-section{
@@ -1193,19 +911,15 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
    
   .highlights{padding:100px 48px}
   .highlights-inner{max-width:920px}
-  .highlights-grid{grid-template-columns:repeat(4,1fr);gap:20px}
+  .highlights-grid{grid-template-columns:repeat(3,1fr);gap:20px}
   .hl-card{padding:36px 22px}
   .hl-card h3{font-size:.88rem}
   .hl-card p{font-size:.76rem}
   .hl-card .hl-emoji{font-size:2.2rem}
 
    
-  .recruiting-section{padding:80px 48px}
-  .recruiting-inner{max-width:600px}
 
    
-  .ranking-section{padding:80px 48px}
-  .ranking-inner{max-width:600px}
 
    
   .cta-section{padding:100px 48px}
@@ -1273,21 +987,13 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
 
 <section class="hero">
   <div class="deco-icons" aria-hidden="true">
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
   </div>
   <img src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="リマインコ" class="hero-character" id="hero-char">
-  <div id="fly-count" style="visibility:hidden;margin-top:2px;margin-bottom:24px;font-size:.65rem;font-weight:800;color:var(--brown);opacity:0">
-<div style="line-height:1"><i class="fa-solid fa-caret-up" style="opacity:.6;font-size:.8rem"></i></div>ぶっとびカウンター: <span style="letter-spacing:2px;font-size:.75rem;color:var(--orange)" id="fly-count-num">000000</span>
-  </div>
   <h1>
     <span>リマインコ</span>
   </h1>
-  <p class="hero-sub">
-    ひとりじゃ続かなかった、でもみんなとなら<br>
-    みんなと楽しく続けられるリマインダーアプリ
-  </p>
+  <p class="hero-sub">みんなで思い出すリマインダーアプリ</p>
   <div class="hero-stores">
     <a href="https://apps.apple.com/app/id6748996182">
       <img src="https://maropiyo.com/reminder-parrot/image/Download_on_the_App_Store_Badge.svg" alt="App Store からダウンロード" class="store-badge-apple">
@@ -1305,44 +1011,33 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
 
 <section class="story story--cream" id="s1">
   <div class="deco-icons" aria-hidden="true">
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
   </div>
   <div class="story-inner">
     <div class="story-body">
       <img src="https://maropiyo.com/reminder-parrot/image/reminko_raising_hand.png" alt="" class="story-mascot anim-hop rv rv--scale">
-      <div class="story-step rv rv--up rv-d1">STEP 1</div>
-      <h2 class="rv rv--up rv-d2">あとで思い出したい<br><em>ことばを教えるだけ</em></h2>
-      <p class="story-text rv rv--up rv-d3">
-        リマインダーなのに、時間を設定しない<br>
-        ことばを教えるだけ、超シンプル
-      </p>
+      <div class="story-step rv rv--up rv-d1"><i class="fa-solid fa-pen"></i> ひとことメモ</div>
+      <h2 class="rv rv--up rv-d2">思いついたら<br><em>ひとことで</em></h2>
     </div>
     <div class="story-phones rv rv--up rv-d4">
-      <div class="story-phone"><img src="https://maropiyo.com/reminder-parrot/image/ss_2.png" alt="ことばを教える画面"></div>
+      <div class="story-phone"><img src="https://maropiyo.com/reminder-parrot/image/ss3_add.png" alt="リマインドを追加する画面"></div>
     </div>
   </div>
 </section>
 
 
 <section class="story story--white" id="s2">
-
   <div class="deco-icons" aria-hidden="true">
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
   </div>
   <div class="story-inner">
     <div class="story-body">
       <img src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="" class="story-mascot anim-bell rv rv--scale">
-      <div class="story-step rv rv--up rv-d1">STEP 2</div>
-      <h2 class="rv rv--up rv-d2">あとはだれかが<br><em>リマインドしてくれる</em></h2>
-      <p class="story-text rv rv--up rv-d3">
-        だれかのおせっかいで、ぴょこっと届く<br>
-        そのゆるさが、ちょうどいい
-      </p>
+      <div class="story-step rv rv--up rv-d1"><i class="fa-solid fa-bell"></i> リマインド</div>
+      <h2 class="rv rv--up rv-d2">時間になったら<br><em>おしえるよ</em></h2>
     </div>
     <div class="story-phones rv rv--up rv-d4">
-      <div class="story-phone"><img src="https://maropiyo.com/reminder-parrot/image/ss_3.png" alt="リマインド通知の画面"></div>
+      <div class="story-phone"><img src="https://maropiyo.com/reminder-parrot/image/ss3_home.png" alt="リマインホームの画面"></div>
     </div>
   </div>
 </section>
@@ -1350,83 +1045,89 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
 
 <section class="story story--cream" id="s3">
   <div class="deco-icons" aria-hidden="true">
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
   </div>
   <div class="story-inner">
     <div class="story-body">
       <img src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="" class="story-mascot anim-float rv rv--scale">
       <div class="story-step rv rv--up rv-d1"><i class="fa-solid fa-globe"></i> リマインネット</div>
-      <h2 class="rv rv--up rv-d2">ド忘れしてること<br><em>思い出せるかも</em></h2>
-      <p class="story-text rv rv--up rv-d3">
-        なんかあったけど思い出せない<br>
-        だれかの投稿で「あっ」て思い出す
-      </p>
-      <div class="example-words-wrap rv rv--up rv-d4">
-        <div class="example-words">
-          <span>牛乳</span><span>免許更新</span><span>傘</span><span>ゴミ出し</span><span>お礼のLINE</span><span>トイレットペーパー</span><span>歯医者</span><span>図書館の本</span><span>充電器</span><span>母の日</span><span>洗剤</span><span>振込</span><span>弁当</span><span>健康診断</span><span>クリーニング</span><span>卵</span><span>美容院</span><span>提出物</span><span>電池</span><span>誕生日プレゼント</span><span>水道代</span><span>ハンカチ</span><span>パスポート</span><span>ティッシュ</span><span>書類</span><span>保険証</span><span>レポート</span>
-          <span>牛乳</span><span>免許更新</span><span>傘</span><span>ゴミ出し</span><span>お礼のLINE</span><span>トイレットペーパー</span><span>歯医者</span><span>図書館の本</span><span>充電器</span><span>母の日</span><span>洗剤</span><span>振込</span><span>弁当</span><span>健康診断</span><span>クリーニング</span><span>卵</span><span>美容院</span><span>提出物</span><span>電池</span><span>誕生日プレゼント</span><span>水道代</span><span>ハンカチ</span><span>パスポート</span><span>ティッシュ</span><span>書類</span><span>保険証</span><span>レポート</span>
-        </div>
-      </div>
+      <h2 class="rv rv--up rv-d2">みんなでリマインドを<br><em>送り合おう</em></h2>
     </div>
     <div class="story-phones rv rv--up rv-d5">
-      <div class="story-phone"><img src="https://maropiyo.com/reminder-parrot/image/ss_6.png" alt="リマインネット画面"></div>
+      <div class="story-phone"><img src="https://maropiyo.com/reminder-parrot/image/ss3_net.png" alt="リマインネットの画面"></div>
     </div>
   </div>
 </section>
 
 
 <section class="story story--white" id="s4">
-
   <div class="deco-icons" aria-hidden="true">
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
   </div>
   <div class="story-inner">
     <div class="story-body">
       <img src="https://maropiyo.com/reminder-parrot/image/reminko_raising_hand.png" alt="" class="story-mascot anim-swing rv rv--scale">
       <div class="story-step rv rv--up rv-d1"><i class="fa-solid fa-user-group"></i> リマイングループ</div>
-      <h2 class="rv rv--up rv-d2">三日坊主でも<br><em>みんなとなら続く</em></h2>
-      <p class="story-text rv rv--up rv-d3">
-        誰かと一緒ならちょっと頑張れる<br>
-        募集も参加もアプリ内でかんたん
-      </p>
-      <div class="example-words-wrap rv rv--up rv-d4">
-        <div class="example-words">
-          <span>筋トレ</span><span>イラスト1枚</span><span>早起き</span><span>ブログ書く</span><span>ランニング</span><span>ピアノ10分</span><span>英語10分</span><span>毎日投稿</span><span>読書</span><span>DTM</span><span>ストレッチ</span><span>自炊する</span><span>禁酒</span><span>デッサン</span><span>瞑想5分</span><span>コード書く</span><span>日記書く</span><span>ギター練習</span><span>散歩する</span><span>作曲</span><span>家計簿つける</span><span>写真1枚</span><span>禁煙</span><span>小説書く</span>
-          <span>筋トレ</span><span>イラスト1枚</span><span>早起き</span><span>ブログ書く</span><span>ランニング</span><span>ピアノ10分</span><span>英語10分</span><span>毎日投稿</span><span>読書</span><span>DTM</span><span>ストレッチ</span><span>自炊する</span><span>禁酒</span><span>デッサン</span><span>瞑想5分</span><span>コード書く</span><span>日記書く</span><span>ギター練習</span><span>散歩する</span><span>作曲</span><span>家計簿つける</span><span>写真1枚</span><span>禁煙</span><span>小説書く</span>
-        </div>
-      </div>
+      <h2 class="rv rv--up rv-d2">家族となかまで<br><em>共有しよう</em></h2>
     </div>
     <div class="story-phones rv rv--up rv-d5">
-      <div class="story-phone"><img src="https://maropiyo.com/reminder-parrot/image/ss_group_detail.png" alt="グループ詳細"></div>
+      <div class="story-phone"><img src="https://maropiyo.com/reminder-parrot/image/ss3_group.png" alt="リマイングループの画面"></div>
     </div>
   </div>
 </section>
 
 
-<section class="recruiting-section" id="groups">
-  <div class="recruiting-inner">
-    <h2 class="rv rv--up"><em>現在募集中</em>のグループ</h2>
-    <p class="recruiting-sub rv rv--up rv-d1">参加も募集もアプリからすぐできるよ！</p>
-    <div class="recruiting-list" id="recruiting-list">
-      <div class="recruiting-loading">読み込み中...</div>
+<section class="story story--cream" id="s5">
+  <div class="deco-icons" aria-hidden="true">
+    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+  </div>
+  <div class="story-inner">
+    <div class="story-body">
+      <img src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="" class="story-mascot anim-hop rv rv--scale">
+      <div class="story-step rv rv--up rv-d1"><i class="fa-solid fa-fire"></i> リマインチャレンジ</div>
+      <h2 class="rv rv--up rv-d2">なかまと習慣を<br><em>続けよう</em></h2>
+    </div>
+    <div class="story-phones rv rv--up rv-d5">
+      <div class="story-phone"><img src="https://maropiyo.com/reminder-parrot/image/ss3_challenge.png" alt="リマインチャレンジの画面"></div>
     </div>
   </div>
 </section>
 
 
-<section class="ranking-section" id="ranking">
-  <div class="ranking-inner">
-    <h2 class="rv rv--up"><em>ランキング</em>もあるよ！</h2>
-    <p class="ranking-sub rv rv--up rv-d1">現在のトッププレイヤー</p>
-    <div class="ranking-tabs" id="ranking-tabs">
-      <div class="ranking-tabs-slider" id="ranking-slider"></div>
-      <button class="ranking-tab is-active" data-type="streak"><i class="fa-solid fa-fire"></i> 継続日数</button>
-      <button class="ranking-tab" data-type="level"><i class="fa-solid fa-star"></i> レベル</button>
-    </div>
-    <div class="ranking-list" id="ranking-list">
-      <div class="recruiting-loading">読み込み中...</div>
+<section class="highlights" id="highlights">
+  <div class="highlights-inner">
+    <h2 class="rv rv--up"><em>ほかにも</em>いろいろ</h2>
+    <div class="highlights-grid">
+      <div class="hl-card rv rv--up rv-d1">
+        <img class="hl-peek" src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="" aria-hidden="true">
+        <i class="fa-solid fa-rotate hl-emoji"></i>
+        <h3>繰り返し</h3>
+      </div>
+      <div class="hl-card rv rv--up rv-d2">
+        <img class="hl-peek" src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="" aria-hidden="true">
+        <i class="fa-solid fa-link hl-emoji"></i>
+        <h3>アカウント連携</h3>
+      </div>
+      <div class="hl-card rv rv--up rv-d3">
+        <img class="hl-peek" src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="" aria-hidden="true">
+        <i class="fa-solid fa-circle-check hl-emoji"></i>
+        <h3>通知から完了</h3>
+      </div>
+      <div class="hl-card rv rv--up rv-d3">
+        <img class="hl-peek" src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="" aria-hidden="true">
+        <i class="fa-solid fa-table-cells-large hl-emoji"></i>
+        <h3>ウィジェット</h3>
+      </div>
+      <div class="hl-card rv rv--up rv-d4">
+        <img class="hl-peek" src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="" aria-hidden="true">
+        <i class="fa-solid fa-palette hl-emoji"></i>
+        <h3>きせかえ</h3>
+      </div>
+      <div class="hl-card rv rv--up rv-d1">
+        <img class="hl-peek" src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="" aria-hidden="true">
+        <i class="fa-solid fa-moon hl-emoji"></i>
+        <h3>ダークモード</h3>
+      </div>
     </div>
   </div>
 </section>
@@ -1435,9 +1136,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
 <section class="cta-section" id="download">
   <div class="cta-bg-circle" aria-hidden="true"></div>
   <div class="cta-inner">
-    <img src="https://maropiyo.com/reminder-parrot/image/reminko_jump.png" alt="リマインコ" class="cta-mascot rv rv--scale">
-    <h2 class="rv rv--up rv-d1"><em>みんな</em>と一緒にはじめよう</h2>
-    <p class="cta-desc rv rv--up rv-d2">無料でダウンロード、広告もなし<br>アカウント登録なしですぐに使えます</p>
     <div class="cta-stores rv rv--up rv-d3">
       <a href="https://apps.apple.com/app/id6748996182">
         <img src="https://maropiyo.com/reminder-parrot/image/Download_on_the_App_Store_Badge.svg" alt="App Store からダウンロード" class="store-badge-apple">
@@ -1446,13 +1144,11 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
         <img src="https://maropiyo.com/reminder-parrot/image/google-play-badge.png" alt="Google Play で手に入れよう" class="store-badge-google">
       </a>
     </div>
-    <a href="https://x.com/ReminderParrot" target="_blank" class="cta-x-btn rv rv--up rv-d4">
-      <i class="fa-brands fa-x-twitter"></i> Xもフォローしてねっぴ！
-    </a>
     <div class="cta-links rv rv--up rv-d5">
       <a href="https://maropiyo.com/reminder-parrot/faq/">FAQ</a>
       <a href="https://maropiyo.com/reminder-parrot/privacy-policy/">プライバシーポリシー</a>
       <a href="https://maropiyo.com/reminder-parrot/terms/">利用規約</a>
+      <a href="https://maropiyo.com/reminder-parrot/tokushoho/">特定商取引法に基づく表記</a>
       <a href="https://maropiyo.com/reminder-parrot/releases/">アップデート履歴</a>
     </div>
   </div>
@@ -1561,30 +1257,8 @@ function playWhoosh(){
   var flyRaf=0;
   var returnTimer1=0;
   var returnTimer2=0;
-  var flyCountWrap=document.getElementById('fly-count');
-  var flyCountNum=document.getElementById('fly-count-num');
-  var flyApi=atob('aHR0cHM6Ly9oaW1oY2lnb2xtemVoYnZzdGpndi5zdXBhYmFzZS5jby9mdW5jdGlvbnMvdjEvZmx5LWNvdW50ZXI=');
-  function isKiriban(n){return n>0&&n%100===0;}
-  function showMarquee(n){
-    var old=document.getElementById('kiriban-marquee');if(old)old.remove();
-    var m=document.createElement('marquee');
-    m.id='kiriban-marquee';
-    m.textContent='★☆★ '+n+'回目のぶっとび達成おめでとう！！ ★☆★';
-    m.setAttribute('scrollamount','6');
-    m.setAttribute('loop','1');
-    m.setAttribute('behavior','scroll');
-    m.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#ff6b6b);color:#fff;font-weight:900;font-size:14px;padding:8px 0;font-family:"M PLUS Rounded 1c",sans-serif;letter-spacing:.1em;text-shadow:1px 1px 0 rgba(0,0,0,.3);';
-    document.body.appendChild(m);
-    var dur=((m.scrollWidth+window.innerWidth)/6)*16.7*6;
-    setTimeout(function(){m.style.transition='opacity .5s';m.style.opacity='0';setTimeout(function(){m.remove()},600)},dur);
-  }
-  function showCount(n,fromFly){flyCountNum.textContent=String(n).padStart(6,'0');flyCountWrap.style.visibility='';flyCountWrap.style.animation='heroSubReveal .7s ease 1.8s both';flyCountWrap.style.opacity='.5';if(fromFly&&isKiriban(n))showMarquee(n);}
-  var hasFlewOnce=false;
   function flyAway(){
     flying=true;running=false;playWhoosh();
-    fetch(flyApi,{method:'POST'}).then(function(r){return r.json()}).then(function(d){
-      showCount(d.count,true);
-    }).catch(function(){});
     cancelAnimationFrame(tickRaf);
     cancelAnimationFrame(flyRaf);
     clearTimeout(returnTimer1);
@@ -1706,174 +1380,6 @@ function playWhoosh(){
   });
 })();
 
-
-(function(){
-  var FACE_MAP={
-    'default':'reminko_face.png',
-    'full':'reminko.png',
-    'raising_hand':'reminko_raising_hand.png',
-    'jump':'reminko_jump.png',
-    'melty':'reminko_melty.png'
-  };
-  var BG_MAP={
-    'default':'#FFD900','pink':'#FFB3B4','peach':'#FBD098','lemon':'#FFE388',
-    'green':'#C1E8A7','mint':'#B8EADE','sky':'#BDE4F5','periwinkle':'#C7D8FF',
-    'lavender':'#DDC5F9','rose_pink':'#FFC6F4','cream':'#FFF5E0','gray':'#DADADA'
-  };
-  var api=atob('aHR0cHM6Ly9oaW1oY2lnb2xtemVoYnZzdGpndi5zdXBhYmFzZS5jby9mdW5jdGlvbnMvdjEvZ2V0LXJlY3J1aXRpbmctZ3JvdXBz');
-  var list=document.getElementById('recruiting-list');
-  var section=document.getElementById('groups');
-
-  fetch(api)
-    .then(function(r){return r.json()})
-    .then(function(groups){
-      if(!groups||!groups.length){
-        section.style.display='none';
-        return;
-      }
-      var html='';
-      for(var i=0;i<groups.length;i++){
-        var g=groups[i];
-        var membersHtml='';
-        for(var j=0;j<g.members.length;j++){
-          var m=g.members[j];
-          var face=FACE_MAP[m.face_type]||FACE_MAP['default'];
-          var bg=BG_MAP[m.background_type]||BG_MAP['default'];
-          membersHtml+='<div class="group-member-icon" style="background:'+bg+'">'
-            +'<img src="https://maropiyo.com/reminder-parrot/image/'+face+'" alt="">'
-            +'</div>';
-        }
-        var empty=g.max_members-g.member_count;
-        for(var k=0;k<empty;k++){
-          membersHtml+='<div class="group-empty-slot"></div>';
-        }
-        var streak=g.group_streak>0?'<span class="group-card-streak"><i class="fa-solid fa-fire"></i> '+g.group_streak+'日継続中</span>':'';
-        html+='<div class="group-card">'
-          +'<div class="group-card-body">'
-          +'<div class="group-card-task">'+escHtml(g.task_text)+'</div>'
-          +'<div class="group-card-meta">'
-          +'<span>'+g.member_count+'/'+g.max_members+'人</span>'
-          +streak
-          +'</div>'
-          +'</div>'
-          +'<div class="group-card-members">'+membersHtml+'</div>'
-          +'</div>';
-      }
-      list.innerHTML=html;
-      var INITIAL=5;
-      var cards=list.querySelectorAll('.group-card');
-      if(cards.length>INITIAL){
-        for(var c=INITIAL;c<cards.length;c++){cards[c].style.display='none';}
-        var btn=document.createElement('button');
-        btn.className='recruiting-more';
-        btn.textContent='もっと見る';
-        btn.addEventListener('click',function(){
-          for(var c=INITIAL;c<cards.length;c++){cards[c].style.display='';}
-          btn.remove();
-        });
-        list.appendChild(btn);
-      }
-    })
-    .catch(function(){
-      section.style.display='none';
-      document.querySelector('.ranking-section').style.background='var(--cream)';
-      document.getElementById('download').style.background='var(--white)';
-      document.querySelector('.footer').style.background='var(--white)';
-    });
-
-  function escHtml(s){
-    var d=document.createElement('div');
-    d.appendChild(document.createTextNode(s));
-    return d.innerHTML;
-  }
-})();
-
-
-(function(){
-  var FACE_MAP={
-    'default':'reminko_face.png','full':'reminko.png',
-    'raising_hand':'reminko_raising_hand.png','jump':'reminko_jump.png','melty':'reminko_melty.png'
-  };
-  var BG_MAP={
-    'default':'#FFD900','pink':'#FFB3B4','peach':'#FBD098','lemon':'#FFE388',
-    'green':'#C1E8A7','mint':'#B8EADE','sky':'#BDE4F5','periwinkle':'#C7D8FF',
-    'lavender':'#DDC5F9','rose_pink':'#FFC6F4','cream':'#FFF5E0','gray':'#DADADA'
-  };
-  var api=atob('aHR0cHM6Ly9oaW1oY2lnb2xtemVoYnZzdGpndi5zdXBhYmFzZS5jby9mdW5jdGlvbnMvdjEvZ2V0LXJhbmtpbmc=');
-  var list=document.getElementById('ranking-list');
-  var section=document.getElementById('ranking');
-  var allData=null;
-  var currentType='streak';
-
-  function escHtml(s){
-    var d=document.createElement('div');
-    d.appendChild(document.createTextNode(s));
-    return d.innerHTML;
-  }
-
-  function render(type){
-    if(!allData)return;
-    var items=allData.filter(function(r){return r.ranking_type===type});
-    if(!items.length){list.innerHTML='<div class="recruiting-loading">データなし</div>';return;}
-    var html='';
-    var top=items.slice(0,5);
-    for(var i=0;i<top.length;i++){
-      var r=top[i];
-      var face=FACE_MAP[r.face_type]||FACE_MAP['default'];
-      var bg=BG_MAP[r.background_type]||BG_MAP['default'];
-      var val=type==='level'?'Lv.'+r.user_level:r.value+'日';
-      html+='<div class="rank-card rank-card--'+(i+1)+'">'
-        +'<div class="rank-num">'+(i+1)+'</div>'
-        +'<div class="rank-icon" style="background:'+bg+'"><img src="https://maropiyo.com/reminder-parrot/image/'+face+'" alt=""></div>'
-        +'<div class="rank-name">'+escHtml(r.user_name)+'</div>'
-        +'<div class="rank-value">'+val+'</div>'
-        +'</div>';
-    }
-    list.innerHTML=html;
-  }
-
-  
-  var slider=document.getElementById('ranking-slider');
-  var tabs=document.querySelectorAll('.ranking-tab');
-  function moveSlider(activeTab){
-    var container=document.getElementById('ranking-tabs');
-    var cRect=container.getBoundingClientRect();
-    var tRect=activeTab.getBoundingClientRect();
-    slider.style.width=tRect.width+'px';
-    slider.style.transform='translateX('+(tRect.left-cRect.left-4)+'px)';
-  }
-  tabs.forEach(function(tab){
-    tab.addEventListener('click',function(){
-      if(tab.classList.contains('is-active'))return;
-      tabs.forEach(function(t){t.classList.remove('is-active')});
-      tab.classList.add('is-active');
-      moveSlider(tab);
-      currentType=tab.dataset.type;
-      list.classList.add('is-switching');
-      setTimeout(function(){
-        render(currentType);
-        list.classList.remove('is-switching');
-      },150);
-    });
-  });
-  
-  var initTab=document.querySelector('.ranking-tab.is-active');
-  if(initTab){slider.style.transition='none';moveSlider(initTab);setTimeout(function(){slider.style.transition=''},50)}
-
-  fetch(api)
-    .then(function(r){return r.json()})
-    .then(function(data){
-      if(!data||!data.length){
-        section.style.display='none';
-        return;
-      }
-      allData=data;
-      render(currentType);
-    })
-    .catch(function(){
-      section.style.display='none';
-    });
-})();
 </script>
 
 

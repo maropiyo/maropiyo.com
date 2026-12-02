@@ -24,7 +24,6 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
  
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -56,21 +55,6 @@ body{
   0%{opacity:0;transform:translateY(24px)}
   100%{opacity:1;transform:translateY(0)}
 }
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-10px)}
-}
-@keyframes squish{
-  0%,100%{transform:scaleX(1) scaleY(1)}
-  30%{transform:scaleX(1.15) scaleY(.85)}
-  50%{transform:scaleX(.9) scaleY(1.1)}
-  70%{transform:scaleX(1.05) scaleY(.95)}
-}
-@keyframes starBurst{
-  0%{opacity:1;transform:translate(0,0) scale(0)}
-  20%{opacity:1;transform:translate(calc(var(--bx)*.3),calc(var(--by)*.3)) scale(1.3)}
-  100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(0)}
-}
 
  
 .page-header{
@@ -79,14 +63,6 @@ body{
   text-align:center;
   position:relative;
   animation:fadeInUp .6s ease-out both;
-}
-.page-mascot{
-  width:80px;height:80px;
-  object-fit:contain;
-  filter:drop-shadow(0 6px 16px rgba(200,150,50,.18));
-  animation:float 3s ease-in-out infinite;
-  cursor:pointer;
-  margin-bottom:14px;
 }
 .page-title{
   font-size:clamp(1.2rem,4vw,1.6rem);
@@ -374,14 +350,12 @@ body{
  
 @media(min-width:961px){
   .page-header{padding:48px 48px 32px}
-  .page-mascot{width:96px;height:96px}
   .content-card{padding:52px 56px}
 }
 
  
 @media(max-width:640px){
   .page-header{padding:24px 16px 18px}
-  .page-mascot{width:64px;height:64px}
   .content-card{
     padding:28px 20px;
     border-radius:18px;
@@ -396,7 +370,6 @@ body{
 
 
 <header class="page-header">
-  <img src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="リマインコ" class="page-mascot" id="page-mascot">
   <h1 class="page-title">プライバシーポリシー</h1>
   <span class="page-title-accent" aria-hidden="true"></span>
 </header>
@@ -405,49 +378,38 @@ body{
 <main class="page-content">
   <div class="content-card">
     <p>本プライバシーポリシーは、スマホアプリ「リマインコ」（以下、「本アプリ」といいます）が利用者の情報をどのように取り扱うかを説明するものです。本アプリを利用される際には、本プライバシーポリシーをよくお読みいただき、同意の上ご利用ください。</p>
-<h2 id="子供の安全性について">子供の安全性について</h2>
-<p>本アプリは子供の安全性を重視し、以下の対策を実施しています。</p>
+<h2 id="端末の中に保存する情報">端末の中に保存する情報</h2>
+<p>以下の情報は利用者の端末の中に保存します。アカウントをApple IDまたはGoogleアカウントと連携していない場合は、運営者のサーバーには送信しません（アプリアイコンの特典のために数える完了の記録を除きます。「アプリの機能提供のための情報」を参照）。</p>
 <ul>
-<li>匿名アカウントのみで利用可能とし、個人を特定する情報を収集しません。</li>
-<li>ニックネームとアイコンはシステムがランダムに自動生成するもので、利用者が任意の文字列を設定することはできません。</li>
-<li>ユーザーの投稿は一定期間後に自動削除される仕組みを導入し、長期間の保存を避けています。</li>
-<li>ユーザー同士の直接的なチャット機能は提供しておらず、個人間のやり取りを制限しています。</li>
-<li>不適切なコンテンツに対する通報機能を設け、運営者が確認・対処を行います。</li>
-<li><a class="link" href="https://maropiyo.com/reminder-parrot/terms"  target="_blank" rel="noopener"
-    >利用規約</a>に定める禁止事項により、不適切なコンテンツの投稿を禁止しています。</li>
-<li>13歳未満の利用者の保護者同意については、<a class="link" href="https://maropiyo.com/reminder-parrot/terms"  target="_blank" rel="noopener"
-    >利用規約</a>第2条に定めています。</li>
+<li>リマインダー（リマイングループに追加したもの・リマインネットに公開したものを除きます）</li>
+<li>アプリの設定（リマイングループとリマインチャレンジの通知を受け取るかどうかを除きます。アカウントを連携しても送信しません）</li>
 </ul>
+<h2 id="アカウントを連携した場合に保存する情報同期">アカウントを連携した場合に保存する情報（同期）</h2>
+<p>アカウントをApple IDまたはGoogleアカウントと連携した場合、どの端末でも同じリマインダーを使えるようにするため（同期）、以下の情報を運営者のサーバーに保存します。</p>
+<ul>
+<li>リマインダーのことば、リマインドの時刻、繰り返しの設定、作った日時と完了した日時</li>
+</ul>
+<p>これらの情報は、同期のためにのみ使用し、他の利用者に公開したり、利用状況の分析に使用したりすることはありません。通信は暗号化され、サーバーでも暗号化して保存します。本人以外の利用者が読み取ることはできません。</p>
+<p>削除したリマインダーは、ほかの端末にも削除を反映するため、90日間サーバーに残してから削除します。</p>
+<p>同期をやめたい場合は、アカウントを削除してください（「アカウントと情報の削除」を参照）。</p>
 <h2 id="収集する情報">収集する情報</h2>
-<h3 id="アカウント情報">アカウント情報</h3>
-<p>本アプリは匿名でのみ利用可能であり、個人を特定する情報を収集することはありません。アプリの機能提供のために、匿名のユーザー識別子のみを使用します。ニックネームとアイコンはシステムがランダムに自動生成するものであり、利用者の個人情報には該当しません。</p>
-<h3 id="アプリの機能提供のための情報">アプリの機能提供のための情報</h3>
-<p>本アプリでは、以下のサービスを利用してアプリの機能を提供しています。</p>
-<h4 id="firebasegoogle">Firebase（Google）</h4>
+<h3 id="アカウントの情報">アカウントの情報</h3>
+<p>本アプリは、はじめて起動したときに匿名のアカウントを自動で作成し、匿名のユーザー識別子で利用者を区別します。</p>
+<p>アカウントをApple IDまたはGoogleアカウントと連携した場合、以下の情報を受け取り、連携を管理するために保存します。</p>
 <ul>
-<li><strong>Firebase Analytics</strong>: アプリの使用状況を分析し、サービス向上のために利用します</li>
-<li><strong>Firebase Cloud Messaging</strong>: プッシュ通知の配信に利用します</li>
+<li><strong>Apple ID</strong>: Appleが発行する利用者の識別子</li>
+<li><strong>Googleアカウント</strong>: Googleが発行する利用者の識別子、メールアドレス、氏名、プロフィール画像のURL。これらは連携の管理にのみ使用し、他の利用者に表示したり、連絡に使用したりすることはありません。</li>
 </ul>
-<p>Firebaseのプライバシーポリシーについては、<a class="link" href="https://firebase.google.com/support/privacy?hl=ja"  target="_blank" rel="noopener"
-    >こちら</a>をご参照ください。</p>
-<h4 id="supabase">Supabase</h4>
-<p>アプリのバックエンドとして、以下のデータの管理に利用します。匿名アカウントに紐づくデータのみを管理し、個人を特定する情報は保存されません。</p>
+<h3 id="利用者が公開する情報">利用者が公開する情報</h3>
+<p>以下の情報は、他の利用者に公開されます。</p>
 <ul>
-<li><strong>リマインネット投稿</strong>: 利用者が共有したリマインダーの内容</li>
-<li><strong>リマイングループ</strong>: グループの作成・参加情報、日次の完了記録</li>
-<li><strong>ランキング</strong>: レベル、リマインド送信回数等の集計データ</li>
-<li><strong>プッシュ通知トークン</strong>: 通知配信に必要な端末識別トークン</li>
-<li><strong>通報情報</strong>: 不適切なコンテンツに対する通報内容</li>
+<li>リマインネットに投稿したことばと、そのリマインドの時刻</li>
+<li>リマイングループに参加しているメンバー、グループで共有したリマインダーと完了したメンバー（同じグループのメンバーに公開）</li>
+<li>リマインチャレンジの名前、参加しているメンバー、毎日の完了の記録と連続記録、メンバーそれぞれのリマインドの時刻（同じチャレンジのメンバーに公開）</li>
+<li>ニックネームとアイコン（同じリマイングループ・リマインチャレンジのメンバーと、その招待を受けた人に公開。アイコンはリマインネットでも表示）</li>
 </ul>
-<p>Supabaseのプライバシーポリシーについては、<a class="link" href="https://supabase.com/privacy"  target="_blank" rel="noopener"
-    >こちら</a>をご参照ください。</p>
-<h4 id="revenuecat">RevenueCat</h4>
-<p>アプリ内課金（インコアップグレード）の処理に利用します。購入履歴の管理のために匿名のユーザー識別子を使用し、個人を特定する情報は収集しません。RevenueCatのプライバシーポリシーについては、<a class="link" href="https://www.revenuecat.com/privacy/"  target="_blank" rel="noopener"
-    >こちら</a>をご参照ください。</p>
-<h3 id="ユーザーが作成するコンテンツ">ユーザーが作成するコンテンツ</h3>
-<p>リマインネット（リマインダー共有機能）を利用して投稿された内容や、リマイングループのグループ名は、他のユーザーに公開されます。
-個人情報や個人を特定できる情報を含めないようご注意ください。</p>
-<p>投稿内容やグループ名に以下を含めないでください。</p>
+<p>リマインネットへの投稿は、リマインドの時刻から24時間たつと、ほかの利用者には見えなくなり、自分のリマインダーに戻ります。1回きりのことばを完了したとき、公開をやめたとき、またはことばを削除したときは、ほかの利用者には見えなくなり、30日後にサーバーから削除されます。繰り返しのことばは、完了すると次の回の時刻で公開が続きます。リマインドの時刻を過ぎたあとで、通知を受け取れる端末がなくなった場合（ログアウトしたときなど）も、ほかの利用者には見えなくなります。</p>
+<p>投稿やリマインダー、チャレンジの名前、ニックネームに、以下を含めないでください。</p>
 <ul>
 <li>氏名、住所、電話番号</li>
 <li>メールアドレス、SNSアカウント</li>
@@ -455,35 +417,134 @@ body{
 <li><a class="link" href="https://maropiyo.com/reminder-parrot/terms"  target="_blank" rel="noopener"
     >利用規約</a>に定める禁止事項に違反する内容</li>
 </ul>
-<h3 id="リマイングループの情報">リマイングループの情報</h3>
-<p>リマイングループ機能を利用する際に、グループの作成・参加状況、日次の完了記録、ストリーク（連続達成記録）が保存されます。これらの情報は匿名のユーザー識別子に紐づけられ、個人を特定することはできません。</p>
-<h3 id="ランキングの情報">ランキングの情報</h3>
-<p>ランキング機能のために、レベル、リマインド送信回数、覚えられた数、連続記録の集計データが保存されます。ランキングにはランダム生成されたニックネームとアイコンのみが表示され、個人を特定する情報は含まれません。</p>
+<h3 id="アプリの機能提供のための情報">アプリの機能提供のための情報</h3>
+<ul>
+<li><strong>通知の設定</strong>: リマイングループとリマインチャレンジの通知を受け取るかどうかの設定を保存します。</li>
+<li><strong>通知とウィジェットのための識別子</strong>: リマインドの通知を届けたり、ウィジェットを最新の内容に更新したりするために、端末の通知用の識別子とウィジェット用の識別子を保存します。</li>
+<li><strong>同期のための識別子</strong>: アカウントを連携している場合、ほかの端末で変更したリマインダーをすぐに反映するため、端末ごとの識別子と通知用の識別子を保存します。この通知には、リマインダーの内容は含めません。</li>
+<li><strong>リマインドを送った記録</strong>: リマインネットの投稿や、リマインチャレンジのメンバーにリマインドを送った記録を保存します。</li>
+<li><strong>リマインチャレンジを続けた日数</strong>: アプリアイコンの特典のため、リマインチャレンジをこれまでにいちばん長く続けた日数を保存します。チャレンジを抜けたあとも残ります。</li>
+<li><strong>完了した記録</strong>: アプリアイコンの特典のため、リマインダーやチャレンジを完了した回数を数える記録を保存します。端末の中のリマインダーについては、リマインダーの識別子と完了した回の時刻だけを送り、ことばは送りません。</li>
+<li><strong>通報情報</strong>: 不適切なコンテンツに対する通報の内容を保存します。</li>
+<li><strong>購入の情報</strong>: リマインコ＋の購入状態を確認するために、匿名のユーザー識別子と購入の記録を利用します。支払いはApple App StoreまたはGoogle Playストアが処理し、本アプリはクレジットカード等の支払い情報を受け取りません。</li>
+</ul>
+<h3 id="利用状況の情報">利用状況の情報</h3>
+<p>本アプリの改善のために、どの画面や機能が使われたか等の利用状況と、アプリが異常終了したときの記録を収集します。この記録には、リマインダーやチャレンジの名前、ニックネームなど、利用者が入力した文字は含めません。</p>
 <h3 id="お問い合わせ時に送信される情報">お問い合わせ時に送信される情報</h3>
 <p>本アプリに関するお問い合わせをいただく際に、メールアドレスやお問い合わせ内容などの情報を提供していただく場合があります。これらの情報は、お問い合わせへの対応のために利用されます。</p>
-<h2 id="個人情報の利用目的">個人情報の利用目的</h2>
-<p>当方が収集した情報は、以下の目的のために利用されます。</p>
+<h2 id="利用する外部サービス">利用する外部サービス</h2>
+<p>本アプリは、以下の外部サービスを利用しています。各サービスでは、それぞれのプライバシーポリシーに従って情報が処理されます。</p>
+<table>
+  <thead>
+      <tr>
+          <th>サービス</th>
+          <th>用途</th>
+          <th>プライバシーポリシー</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Supabase</td>
+          <td>アカウント、リマインネット、リマイングループ、リマインチャレンジ、同期したリマインダー等のデータの管理</td>
+          <td><a class="link" href="https://supabase.com/privacy"  target="_blank" rel="noopener"
+    >リンク</a></td>
+      </tr>
+      <tr>
+          <td>Firebase Analytics（Google）</td>
+          <td>利用状況の分析</td>
+          <td><a class="link" href="https://firebase.google.com/support/privacy?hl=ja"  target="_blank" rel="noopener"
+    >リンク</a></td>
+      </tr>
+      <tr>
+          <td>Firebase Crashlytics（Google）</td>
+          <td>異常終了の記録</td>
+          <td><a class="link" href="https://firebase.google.com/support/privacy?hl=ja"  target="_blank" rel="noopener"
+    >リンク</a></td>
+      </tr>
+      <tr>
+          <td>Firebase Cloud Messaging（Google）</td>
+          <td>プッシュ通知の配信</td>
+          <td><a class="link" href="https://firebase.google.com/support/privacy?hl=ja"  target="_blank" rel="noopener"
+    >リンク</a></td>
+      </tr>
+      <tr>
+          <td>Apple Push Notification service（Apple）</td>
+          <td>iPhoneのウィジェットの更新</td>
+          <td><a class="link" href="https://www.apple.com/jp/legal/privacy/"  target="_blank" rel="noopener"
+    >リンク</a></td>
+      </tr>
+      <tr>
+          <td>RevenueCat</td>
+          <td>リマインコ＋の購入状態の管理</td>
+          <td><a class="link" href="https://www.revenuecat.com/privacy/"  target="_blank" rel="noopener"
+    >リンク</a></td>
+      </tr>
+      <tr>
+          <td>Sign in with Apple（Apple）</td>
+          <td>Apple IDとの連携</td>
+          <td><a class="link" href="https://www.apple.com/jp/legal/privacy/"  target="_blank" rel="noopener"
+    >リンク</a></td>
+      </tr>
+      <tr>
+          <td>Googleでログイン（Google）</td>
+          <td>Googleアカウントとの連携</td>
+          <td><a class="link" href="https://policies.google.com/privacy?hl=ja"  target="_blank" rel="noopener"
+    >リンク</a></td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="情報の利用目的">情報の利用目的</h2>
+<p>収集した情報は、以下の目的のために利用します。</p>
 <ul>
 <li>本アプリの提供・運営</li>
-<li>アプリ内課金の処理</li>
+<li>アカウントの連携と、端末を変更したときの引き継ぎ</li>
+<li>アカウントを連携した場合の、リマインダーの同期</li>
+<li>リマインコ＋の購入状態の確認</li>
 <li>プッシュ通知の配信</li>
 <li>ユーザーサポートやお問い合わせへの対応</li>
 <li>利用状況の分析や本アプリの改善・向上</li>
 <li>利用規約違反等の対応（通報の確認・モデレーションを含む）</li>
 </ul>
-<h2 id="個人情報の第三者提供">個人情報の第三者提供</h2>
-<p>本アプリが利用者の個人情報を第三者に提供することはありません。ただし、上記のサービス（Firebase、Supabase、RevenueCat）については、それぞれのプライバシーポリシーに従って情報が処理される場合があります。</p>
+<h2 id="情報の第三者提供">情報の第三者提供</h2>
+<p>運営者は、法令に基づく場合を除き、利用者の情報を第三者に提供することはありません。ただし、上記の外部サービスでは、それぞれのプライバシーポリシーに従って情報が処理されます。</p>
+<h2 id="アカウントと情報の削除">アカウントと情報の削除</h2>
+<p>利用者は、本アプリの「アカウント」画面からいつでもアカウントを削除できます。削除すると、以下の情報を運営者のサーバーから削除します。</p>
+<ul>
+<li>アカウントと、Apple IDおよびGoogleアカウントとの連携の情報（Apple IDと連携している場合は、Appleに連携の取り消しも依頼します）</li>
+<li>ニックネームとアイコン</li>
+<li>リマインネットへの投稿</li>
+<li>リマイングループへの参加（参加していたグループは退出します。グループに追加したリマインダーは、ほかのメンバーのためにグループに残ります。最後のメンバーだった場合はグループごと削除します）</li>
+<li>リマインチャレンジへの参加と完了の記録（参加していたチャレンジは退出します。最後のメンバーだった場合はチャレンジごと削除します）</li>
+<li>同期したリマインダー</li>
+<li>リマインチャレンジを続けた日数</li>
+<li>完了した記録</li>
+<li>通知とウィジェットと同期のための識別子、通報情報</li>
+</ul>
+<p>端末の中の情報は、アカウントを削除したときにも削除されます。</p>
+<p>運営者のサーバーのバックアップには、削除した情報が最大7日間残り、その後自動で削除されます。</p>
+<p>本アプリをすでに削除していてアカウントを削除できない場合は、下記のお問い合わせ先までご連絡ください。</p>
+<p>なお、利用状況の分析や購入の記録は、匿名のユーザー識別子に紐づいた形で、各外部サービスの定める期間保存される場合があります。</p>
+<h2 id="子供の安全性について">子供の安全性について</h2>
+<p>本アプリは子供の安全性を重視し、以下の対策を実施しています。</p>
+<ul>
+<li>メールアドレス等の登録なしで利用でき、アカウントの連携は任意です。</li>
+<li>ニックネームは、はじめはシステムが自動で作り、利用者が自由に変更できます。ニックネームが表示されるのは、同じリマイングループ・リマインチャレンジのメンバーと、その招待を受けた人だけで、リマインネットなどで不特定多数に公開されることはありません。</li>
+<li>ユーザー同士の直接的なチャット機能は提供しておらず、個人間のやり取りを制限しています。</li>
+<li>不特定多数に公開されるリマインネットの投稿には通報機能を設け、運営者が確認・対処を行います。</li>
+<li><a class="link" href="https://maropiyo.com/reminder-parrot/terms"  target="_blank" rel="noopener"
+    >利用規約</a>に定める禁止事項により、不適切なコンテンツの投稿を禁止しています。</li>
+<li>未成年者の利用については、<a class="link" href="https://maropiyo.com/reminder-parrot/terms"  target="_blank" rel="noopener"
+    >利用規約</a>第2条に定めています。</li>
+</ul>
 <h2 id="通報モデレーションについて">通報・モデレーションについて</h2>
-<p>本アプリには、不適切なコンテンツに対する通報機能があります。通報内容は運営者が確認し、利用規約に違反する場合は該当コンテンツの削除や利用制限等の措置を講じます。</p>
+<p>本アプリには、不適切なコンテンツに対する通報機能があります。通報内容は運営者が確認し、利用規約に違反する場合は該当コンテンツの削除や利用制限等の措置を講じます。確認と再発の防止のため、通報された投稿のことばの写しを保存します。</p>
 <h2 id="プライバシーポリシーの変更">プライバシーポリシーの変更</h2>
 <p>本プライバシーポリシーは、適宜、見直し、改定することがあります。変更後のプライバシーポリシーは、本ウェブサイトに掲載したときから効力を生じるものとします。</p>
 <h2 id="お問い合わせ先">お問い合わせ先</h2>
 <p>何かご不明な点がございましたら、以下の宛先までお問い合わせください。</p>
-<p>メールアドレス：maropiyooo[at]gmail.com ([at]を@に変換)</p>
-<p>X: <a class="link" href="https://x.com/maropiyooo"  target="_blank" rel="noopener"
-    >https://x.com/maropiyooo</a></p>
+<p>メールアドレス：reminderparrot[at]gmail.com ([at]を@に変換)</p>
 <hr>
-<p><strong>最終更新日</strong>: 2026年2月23日</p>
+<p><strong>最終更新日</strong>: 2026年12月2日</p>
 
   </div>
 </main>
@@ -496,6 +557,7 @@ body{
     <a href="https://maropiyo.com/reminder-parrot/faq/">FAQ</a>
     <a href="https://maropiyo.com/reminder-parrot/privacy-policy/" class="is-current">プライバシーポリシー</a>
     <a href="https://maropiyo.com/reminder-parrot/terms/">利用規約</a>
+    <a href="https://maropiyo.com/reminder-parrot/tokushoho/">特定商取引法に基づく表記</a>
     <a href="https://maropiyo.com/reminder-parrot/releases/">アップデート履歴</a>
   </div>
 </nav>
@@ -541,34 +603,6 @@ body{
   });
 })();
 
-
-(function(){
-  var m=document.getElementById('page-mascot');
-  var colors=['#FFD54F','#FF9800','#FFA726','#FFCC02','#FFE082'];
-  m.addEventListener('click',function(e){
-    m.style.animation='none';
-    m.offsetHeight;
-    m.style.animation='squish .5s ease-in-out';
-    setTimeout(function(){m.style.animation='float 3s ease-in-out infinite'},500);
-    for(var i=0;i<8;i++){
-      var s=document.createElement('i');
-      s.className='fa-solid fa-star';
-      var size=6+Math.random()*12;
-      var col=colors[Math.floor(Math.random()*colors.length)];
-      var angle=Math.PI*2*(i/8)+Math.random()*.4;
-      var dist=50+Math.random()*40;
-      var bx=Math.cos(angle)*dist;
-      var by=Math.sin(angle)*dist;
-      s.style.cssText='position:fixed;pointer-events:none;z-index:9999;font-size:'+size+'px;color:'+col+';--bx:'+bx+'px;--by:'+by+'px;';
-      s.style.left=e.clientX+'px';
-      s.style.top=e.clientY+'px';
-      s.style.animation='starBurst .6s ease-out forwards';
-      s.style.animationDelay=(i*.03)+'s';
-      document.body.appendChild(s);
-      setTimeout(function(){s.remove()},800);
-    }
-  });
-})();
 </script>
 </body>
 </html>

@@ -24,7 +24,6 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
  
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -56,21 +55,6 @@ body{
   0%{opacity:0;transform:translateY(24px)}
   100%{opacity:1;transform:translateY(0)}
 }
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-10px)}
-}
-@keyframes squish{
-  0%,100%{transform:scaleX(1) scaleY(1)}
-  30%{transform:scaleX(1.15) scaleY(.85)}
-  50%{transform:scaleX(.9) scaleY(1.1)}
-  70%{transform:scaleX(1.05) scaleY(.95)}
-}
-@keyframes starBurst{
-  0%{opacity:1;transform:translate(0,0) scale(0)}
-  20%{opacity:1;transform:translate(calc(var(--bx)*.3),calc(var(--by)*.3)) scale(1.3)}
-  100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(0)}
-}
 
  
 .page-header{
@@ -79,14 +63,6 @@ body{
   text-align:center;
   position:relative;
   animation:fadeInUp .6s ease-out both;
-}
-.page-mascot{
-  width:80px;height:80px;
-  object-fit:contain;
-  filter:drop-shadow(0 6px 16px rgba(200,150,50,.18));
-  animation:float 3s ease-in-out infinite;
-  cursor:pointer;
-  margin-bottom:14px;
 }
 .page-title{
   font-size:clamp(1.2rem,4vw,1.6rem);
@@ -374,14 +350,12 @@ body{
  
 @media(min-width:961px){
   .page-header{padding:48px 48px 32px}
-  .page-mascot{width:96px;height:96px}
   .content-card{padding:52px 56px}
 }
 
  
 @media(max-width:640px){
   .page-header{padding:24px 16px 18px}
-  .page-mascot{width:64px;height:64px}
   .content-card{
     padding:28px 20px;
     border-radius:18px;
@@ -396,7 +370,6 @@ body{
 
 
 <header class="page-header">
-  <img src="https://maropiyo.com/reminder-parrot/image/reminko.png" alt="リマインコ" class="page-mascot" id="page-mascot">
   <h1 class="page-title">アップデート履歴</h1>
   <span class="page-title-accent" aria-hidden="true"></span>
 </header>
@@ -405,6 +378,45 @@ body{
 <main class="page-content">
   <div class="content-card">
     <p>リマインコのアップデート履歴はここで全部みれるっぴ！</p>
+<h2 id="300-20261202">3.0.0 (2026/12/02)</h2>
+<p>久しぶりのアップデートだっぴ！リマインコがまるごと生まれ変わったっぴ！</p>
+<p><strong>新しくできるようになったこと</strong></p>
+<ul>
+<li>時刻を決めてリマインドできるようにしたっぴ！ドラムロールやカレンダーで選べて、時刻はキーボードでも打てるっぴ！</li>
+<li>繰り返しのリマインドを追加したっぴ！毎日・毎週・毎月・毎年に加えて、「隔週」「3日ごと」「毎月第2火曜」みたいな細かい繰り返しも作れるっぴ！</li>
+<li>アラームでリマインドできるようにしたっぴ！止めるまで鳴りつづけるっぴ！</li>
+<li>通知から、アプリを開かずに完了できるようにしたっぴ！</li>
+<li>ホームを日ごとにまとめて、今日やることと過ぎたものがひと目でわかるようにしたっぴ！</li>
+<li>リマイングループを作ったっぴ！家族とリマインダーを共有できて、ホームで自分のリマインドといっしょに並べられるっぴ！</li>
+<li>リマイングループは「リマインチャレンジ」になったっぴ！みんなで毎日の習慣を身につけるっぴ！</li>
+<li>時刻を過ぎてもやっていないと、リマインネットやチャレンジのみんながリマインドしてくれるっぴ！</li>
+<li>リマインチャレンジで、自分にリマインドする時刻をメンバーそれぞれで決められるようにしたっぴ！</li>
+<li>リマインチャレンジは1日休んでも続いた日数が途切れないっぴ！続けて2日休むと終了になって、終了までの残り時間が出るっぴ！</li>
+<li>完了やリマインドの回数、リマインチャレンジを続けた日数で、特典のアプリアイコンが選べるようになるっぴ！</li>
+<li>チャレンジでまだのメンバーに、ベルでリマインドを送れるようにしたっぴ！</li>
+<li>リマインネットの「みんなにリマインド」で、リマインドできる投稿にまとめて送れるようにしたっぴ！いま参加しているみんなも見られるっぴ！</li>
+<li>AppleやGoogleと連携できるようにしたっぴ！データがアカウントに保存されて、どの端末からでも使えるっぴ！</li>
+<li>アプリの中からアカウントを削除できるようにしたっぴ！</li>
+<li>ダークモードに対応したっぴ！</li>
+<li>アイコンのポーズと小物と背景を選べるようにしたっぴ！</li>
+<li>テーマカラーとアプリアイコンを選べるようにしたっぴ！</li>
+<li>通知音を選べるようにしたっぴ！</li>
+<li>有料プラン「リマインコ＋」を始めたっぴ！リマインダー・グループのリマインダー・チャレンジの数の上限がなくなるっぴ！</li>
+</ul>
+<p><strong>変わったこと</strong></p>
+<ul>
+<li>画面のデザインをまるごと作りなおしたっぴ！下のナビから顔を出すリマインコを押すと、リマインドを追加できるっぴ！</li>
+<li>ことばを15文字まで書けるようにしたっぴ！</li>
+<li>ことばを忘れる仕組みをなくして、完了するまで残るようにしたっぴ！</li>
+<li>リマインネットの投稿は、完了するまで残るようにしたっぴ！</li>
+<li>ウィジェットをリマインホーム・リマイングループ・リマインネット・リマインチャレンジに作りなおしたっぴ！</li>
+<li>招待コードの期限をなくしたっぴ！</li>
+<li>問い合わせをメールで送れるようにしたっぴ！</li>
+</ul>
+<p><strong>なくなったこと</strong></p>
+<ul>
+<li>レベル・経験値・ランキング・インコアップグレード・おもいだした！をなくして、シンプルにしたっぴ！</li>
+</ul>
 <h2 id="212-20260409">2.1.2 (2026/04/09)</h2>
 <ul>
 <li>アプリ再開時にアカウントの読み込みに失敗するバグを修正したっぴ！</li>
@@ -474,6 +486,7 @@ body{
     <a href="https://maropiyo.com/reminder-parrot/faq/">FAQ</a>
     <a href="https://maropiyo.com/reminder-parrot/privacy-policy/">プライバシーポリシー</a>
     <a href="https://maropiyo.com/reminder-parrot/terms/">利用規約</a>
+    <a href="https://maropiyo.com/reminder-parrot/tokushoho/">特定商取引法に基づく表記</a>
     <a href="https://maropiyo.com/reminder-parrot/releases/" class="is-current">アップデート履歴</a>
   </div>
 </nav>
@@ -519,34 +532,6 @@ body{
   });
 })();
 
-
-(function(){
-  var m=document.getElementById('page-mascot');
-  var colors=['#FFD54F','#FF9800','#FFA726','#FFCC02','#FFE082'];
-  m.addEventListener('click',function(e){
-    m.style.animation='none';
-    m.offsetHeight;
-    m.style.animation='squish .5s ease-in-out';
-    setTimeout(function(){m.style.animation='float 3s ease-in-out infinite'},500);
-    for(var i=0;i<8;i++){
-      var s=document.createElement('i');
-      s.className='fa-solid fa-star';
-      var size=6+Math.random()*12;
-      var col=colors[Math.floor(Math.random()*colors.length)];
-      var angle=Math.PI*2*(i/8)+Math.random()*.4;
-      var dist=50+Math.random()*40;
-      var bx=Math.cos(angle)*dist;
-      var by=Math.sin(angle)*dist;
-      s.style.cssText='position:fixed;pointer-events:none;z-index:9999;font-size:'+size+'px;color:'+col+';--bx:'+bx+'px;--by:'+by+'px;';
-      s.style.left=e.clientX+'px';
-      s.style.top=e.clientY+'px';
-      s.style.animation='starBurst .6s ease-out forwards';
-      s.style.animationDelay=(i*.03)+'s';
-      document.body.appendChild(s);
-      setTimeout(function(){s.remove()},800);
-    }
-  });
-})();
 </script>
 </body>
 </html>
