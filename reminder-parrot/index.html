@@ -98,7 +98,7 @@ h1{margin:0}
 <script>
 {
 const $=id=>document.getElementById(id);
-for(const ev of ['contextmenu','dragstart','selectstart'])document.addEventListener(ev,e=>e.preventDefault());
+for(const ev of ['contextmenu','dragstart','selectstart','gesturestart'])document.addEventListener(ev,e=>e.preventDefault());
 const stars=$('stars'),globe=$('globe'),fx=$('fx'),wordsEl=$('words'),main=$('main');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  
@@ -256,17 +256,18 @@ const frame=ts=>{
   requestAnimationFrame(frame);
 };
  
-const AUTO=.04,drag={on:0,moved:0,x:0,y:0,t:0};let vS=AUTO,vT=0,dir=1;
+const AUTO=.04,drag={on:0,id:0,moved:0,x:0,y:0,t:0};let vS=AUTO,vT=0,dir=1;
 const inGlobe=(x,y)=>Math.hypot(x-C.x,y-C.y)<C.R*1.02;
-addEventListener('pointerdown',e=>{if(!inGlobe(e.clientX,e.clientY)||e.target.closest('.dl'))return;
-  Object.assign(drag,{on:1,moved:0,x:e.clientX,y:e.clientY,t:performance.now()});vS=0;vT=0},{passive:true});
+addEventListener('pointerdown',e=>{if(drag.on||!inGlobe(e.clientX,e.clientY)||e.target.closest('.dl'))return;
+  Object.assign(drag,{on:1,id:e.pointerId,moved:0,x:e.clientX,y:e.clientY,t:performance.now()});vS=0;vT=0},{passive:true});
 addEventListener('pointermove',e=>{
   if(!drag.on){document.body.style.cursor=inGlobe(e.clientX,e.clientY)&&!e.target.closest('a,.main')?'grab':'';return}
+  if(e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,now=performance.now();
   if(!drag.moved&&Math.hypot(dx,dy)>6)drag.moved=1;if(!drag.moved)return;
   const k=Math.max(1,now-drag.t)/1000,a=dx/C.R,b=dy/C.R;turn(a,b);vS=a/k;vT=b/k;if(Math.abs(dx)>2)dir=dx>0?1:-1;
   Object.assign(drag,{x:e.clientX,y:e.clientY,t:now});globeAt=-1e9;document.body.style.cursor='grabbing'},{passive:true});
-const endDrag=()=>{if(!drag.on)return;drag.on=0;document.body.style.cursor='';if(performance.now()-drag.t>90){vS=0;vT=0}};
+const endDrag=e=>{if(!drag.on||e.pointerId!==drag.id)return;drag.on=0;document.body.style.cursor='';if(performance.now()-drag.t>90){vS=0;vT=0}};
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 
 addEventListener('click',e=>{if(drag.moved){e.stopPropagation();e.preventDefault();drag.moved=0}},true);
