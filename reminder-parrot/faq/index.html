@@ -160,16 +160,19 @@ body{
 }
 .content-card details summary::-webkit-details-marker{display:none}
 .content-card details summary::before{
-  content:'\f105';
-  font-family:'Font Awesome 6 Free';
-  font-weight:900;
-  font-size:.8rem;
-  color:var(--accent);
+  content:'';
+  width:7px;
+  height:7px;
+  margin:0 3px 0 1px;
+  border-top:2.5px solid var(--accent);
+  border-right:2.5px solid var(--accent);
+  border-radius:1px;
+  transform:rotate(45deg);
   transition:transform .3s;
   flex-shrink:0;
 }
 .content-card details[open] summary::before{
-  transform:rotate(90deg);
+  transform:rotate(135deg);
 }
 .content-card details summary:hover{color:var(--accent)}
 .content-card details summary:focus{outline:none}
