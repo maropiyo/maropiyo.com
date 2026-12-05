@@ -50,15 +50,19 @@ p{font-size:14px;line-height:1.8;margin-top:12px;color:#8D6E63}
 </main>
 <script>
 
+
 function show() {
-  var code = location.hash.slice(1).toUpperCase();
+  var parts = location.hash.slice(1).split('.');
+  var code = parts[0].toUpperCase();
   var ok = /^(C-)?[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{22}$/.test(code);
+  
+  var mark = /^[0-9a-f]{8}$/i.test(parts[1] || '') ? '.' + parts[1].toLowerCase() : '';
   document.getElementById('invite').hidden = !ok;
   document.getElementById('broken').hidden = ok;
   if (!ok) return;
   
   document.getElementById('kind').textContent = code.indexOf('C-') === 0 ? 'リマインチャレンジ' : 'リマイングループ';
-  document.getElementById('open').href = 'reminderparrot://join/' + code;
+  document.getElementById('open').href = 'reminderparrot://join/' + code + mark;
 }
 window.addEventListener('hashchange', show);
 show();
